@@ -54,6 +54,8 @@ Update `README.md` when changes significantly affect what it describes.
 
 Follow `CONTRIBUTING.md` and Conventional Commits: `fix:`, `feat:`, `docs:`, `chore:`, `ci:`. Breaking changes use `!` or `BREAKING CHANGE:` and affect release versions.
 
+Never add a `Co-Authored-By` trailer or any other AI attribution to commit messages or PR descriptions.
+
 Name branches `<type>/<short-kebab-description>`, where `<type>` is the Conventional Commit type of the main change (`feat`, `fix`, `chore`, `ci`, `docs`, `refactor`, `test`), e.g. `feat/openapi-spec-first`, `fix/unsubscribe-templates`. Branch off `main`; keep the description to a few words naming the change, not the ticket or tool.
 
 ## Configuration
