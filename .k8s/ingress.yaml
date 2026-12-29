@@ -5,16 +5,18 @@ metadata:
     namespace: game-library
     annotations:
         nginx.ingress.kubernetes.io/rewrite-target: /$2
+        nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
         nginx.ingress.kubernetes.io/proxy-connect-timeout: "30"
         nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
         nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
 spec:
+    ingressClassName: public
     rules:
       - host: _K8S_URL_
         http:
             paths:
               - path: /_auth(/|$)(.*)
-                pathType: Prefix
+                pathType: ImplementationSpecific
                 backend:
                     service:
                         name: game-library-auth-service
@@ -25,7 +27,7 @@ spec:
         http:
             paths:
               - path: /_auth(/|$)(.*)
-                pathType: Prefix
+                pathType: ImplementationSpecific
                 backend:
                     service:
                         name: game-library-auth-service
@@ -40,16 +42,18 @@ metadata:
     namespace: game-library
     annotations:
         nginx.ingress.kubernetes.io/rewrite-target: /$2
+        nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
         nginx.ingress.kubernetes.io/auth-type: basic
         nginx.ingress.kubernetes.io/auth-secret: basic-auth
         nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required - game library'
 spec:
+    ingressClassName: public
     rules:
       - host: _K8S_URL_
         http:
             paths:
               - path: /_debug/auth(/|$)(.*)
-                pathType: Prefix
+                pathType: ImplementationSpecific
                 backend:
                     service:
                         name: game-library-auth-service
